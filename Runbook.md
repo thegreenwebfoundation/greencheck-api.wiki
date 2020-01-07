@@ -4,39 +4,80 @@ Is the green web foundation greencheck API down?
 
 OK, calm down, start breathing and run through these checks.
 
-### Are there existing error notifications?
-
-- [Check Sentry]. Email chris if you need an account. This will give a clue too
-
-### What are the metrics saying?
+### What are the metrics saying?
 
 First of all, check the metrics.
 
-The dashboard below will give an idea of the common metrics to track, from queue size, to disk space free, and so on.
+The dashboard below will give an idea of the common metrics to track, from queue size, to disk space free, and so on. this will give an idea of the general health of the system, to help make sense of any error notifications, or exceptions you need to read.
 
 https://graphite.thegreenwebfoundation.org/dashboard/Rabbit
+
+### Are there existing error notifications?
+
+- [Check Sentry][sentry]. Email chris if you need an account. This will likely give a clue to where the problem lies
+
+[sentry]: https://sentry.io/
+
+We use Sentry, to provide some more useful context when there are errors, and highlight where to look in code if the problem is related to some specific application code we have written.
 
 ### What about the logs?
 
 If you need to look in more detail, you might need the logs:
 
-For nginx:
+#### For nginx:
 
 ```
 tail /var/log/nginx/DOMAIN.TLD-access.log
 ```
 
-For processes managed by supervisor.
+#### For sites served by PHP
 
-The php workers are managed.
+The Greencheck API uses Symfony, and the main website running WordPress, both rely on php-fpm for handling server requests.
 
-You can use supervisor to see the relevant logs quickly. First get an idea of the processes running, and their status
+```
+tail -f /var/log/php7.x-fpm.log
+```
+
+Where x is the subversion of php.
+
+### Other sites and process processes managed by supervisor.
+
+The php workers, and python web servers powering searx and newadmin are managed by supervisor.
+
+You can use supervisor to see the relevant logs quickly, and manage sites, by getting familiar with `supervisorctl`, and learning to use the `help` command:
+
+```
+supervisor> help
+
+default commands (type help <topic>):
+=====================================
+add    exit      open  reload  restart   start   tail
+avail  fg        pid   remove  shutdown  status  update
+clear  maintail  quit  reread  signal    stop    version
+```
+
+First get an idea of the processes running, and their status:
 
 ```
 supervisorctl status
 ```
 
-Will give a list of the processes. Next track
+Will give a list of the processes.
+
+Next, you can tail, stop or start, or restart processes:
+
+```
+supervisor> status enqueue_greencheck_log
+supervisor> stop enqueue_greencheck_log:process_number
+```
+
+To change the number of processes or change config settings, edit the conf files in `/etc/supervisor/conf.d/`:
+
+```
+vim /etc/supervisor/conf.d/APPNAME.conf
+```
+
+Using this, you can allocate different amounts of resources, or make required changes for logging, or update the invocations to run a process, and so on.
 
 - 
 
