@@ -113,7 +113,24 @@ supervisor> start enqueue_greencheck_log:
 
 ### The issue looks like RabbitMQ
 
-TODO: Add more here.
+You can see the read-only status of Rabbit MQ at the link below, assuming you have the correct privileges.
+
+https://status.thegreenwebfoundation.org/rabbit/
+
+Similarly, we have a dashboard for stats relating to Rabbit queue size, the rate at which messages are being received and worked on, and so on:
+
+https://graphite.thegreenwebfoundation.org/dashboard/Rabbit#Rabbit
+
+If there is a problem, then `rabbitctl` and `service rabbitmq-server` are your friend.
+
+If rabbit isn't responding, then you can stop try restarting it with `service rabbitmq-server stop`, followed by `service rabbitmq-server start`.
+
+_*Note*: starting up rabbitMQ isn't that fast on our box. Last time Chris had to do this, it took a little over 2 mins to start again_
+
+Restarting rabbit obviously loses messages that are incoming but because we have a durable queue, we don't lose existing messages already in the queue. The downside is, having a durable queues means we fill up disk space pretty quickly so…
+
+
+
 
 ### The issue looks like MySQL
 
