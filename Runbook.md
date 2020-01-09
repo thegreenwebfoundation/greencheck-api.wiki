@@ -129,8 +129,21 @@ _*Note*: starting up rabbitMQ isn't that fast on our box. Last time Chris had to
 
 Restarting rabbit obviously loses messages that are incoming but because we have a durable queue, we don't lose existing messages already in the queue. The downside is, having a durable queues means we fill up disk space pretty quickly so…
 
+### If a queue isn't responding
+
+On more than one occasion we've ended up with a queue that can't be deleted.
+
+If you can afford to lose the messages, one option is to delete the queue itself, with `rabbitcl`. If that doesn't work, then you can issue a command directly, like so:
+
+```
+rabbitmqctl eval '{ok, Q} = rabbit_amqqueue:lookup(rabbit_misc:r(<<"/">>, queue, <<"enqueue.app.default">>)), rabbit_amqqueue:delete_crashed(Q).'
+```
 
 
+More in rabbit's docs:
+
+https://www.rabbitmq.com/lazy-queues.html
+https://www.rabbitmq.com/memory-use.html
 
 ### The issue looks like MySQL
 
