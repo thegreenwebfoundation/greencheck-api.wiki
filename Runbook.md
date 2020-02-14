@@ -154,3 +154,10 @@ TODO: Add more here
 
 
 
+### The issue looks like SSL
+
+The issue might be related to an expired SSL server. We use a wildcard certificate, to the normal single domain renewal rules will not work.
+
+
+https://certbot.eff.org/lets-encrypt/ubuntuxenial-nginx
+https://certbot.eff.org/docs/using.html
