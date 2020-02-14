@@ -161,3 +161,47 @@ The issue might be related to an expired SSL server. We use a wildcard certifica
 
 https://certbot.eff.org/lets-encrypt/ubuntuxenial-nginx
 https://certbot.eff.org/docs/using.html
+
+Run this command with sudo powers:
+
+```
+certbot -d *.thegreenwebfoundation.org --manual --preferred-challenges dns certonly
+```
+
+This will give you a txt record to post into the DNS, looking a bit like this:
+
+```
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+NOTE: The IP of this machine will be publicly logged as having requested this
+certificate. If you're running certbot in manual mode on a machine that is not
+your server, please ensure you're okay with that.
+
+Are you OK with your IP being logged?
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+(Y)es/(N)o: y
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Please deploy a DNS TXT record under the name
+_acme-challenge.thegreenwebfoundation.org with the following value:
+
+JrAB_XuMLHozC_7sVXwd3WYGkkz9t3nNuCYcWkwe6hs
+
+Before continuing, verify the record is deployed.
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+```
+
+You'll need to update the DNS at EuroDNS with this TXT record, then wait ten minutes before you can proceed.
+
+You can check the DNS change has propogated using dig like so:
+
+```
+dig txt _acme-challenge.thegreenwebfoundation.org
+```
+
+Once you see the new value, proceed. The will update the certificate nginx is using.
+
+Reload nginx to serve the updated certificate:
+
+```
+service nginx reload
+```
