@@ -205,3 +205,20 @@ Reload nginx to serve the updated certificate:
 ```
 service nginx reload
 ```
+
+## Making DNS changes
+
+We have an account with EuroDNS, and one with Cloudflare.
+
+Getting into EuroDNS
+
+Use the shared login:
+
+https://my.eurodns.com/login/sharedAccess/
+
+### Accessing EuroDNS to make
+
+https://my.eurodns.com/login/sharedAccess/
+
+username: tgwf.org
+password: (credentials pre-shared)
