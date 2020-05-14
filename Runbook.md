@@ -210,15 +210,12 @@ service nginx reload
 
 We have an account with EuroDNS, and one with Cloudflare.
 
-Getting into EuroDNS
+### Getting into EuroDNS
 
 Use the shared login:
 
 https://my.eurodns.com/login/sharedAccess/
 
-### Accessing EuroDNS to make
+### Getting into cloudflare
 
-https://my.eurodns.com/login/sharedAccess/
-
-username: tgwf.org
-password: (credentials pre-shared)
+(to be added here)
