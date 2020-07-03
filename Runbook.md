@@ -139,11 +139,34 @@ If you can afford to lose the messages, one option is to delete the queue itself
 rabbitmqctl eval '{ok, Q} = rabbit_amqqueue:lookup(rabbit_misc:r(<<"/">>, queue, <<"enqueue.app.default">>)), rabbit_amqqueue:delete_crashed(Q).'
 ```
 
+### the nuclear option
+
+If a vhost is not responding, and you can accept that messages on a queue will go, then it is possible to delete the vhost, which contains the queues, permissions and the rest. this should be considered a last resort option. For example, if the `/` vhost is unreachable, you can recreate it like so:
+
+```
+rabbitmqctl delete_vhost /
+
+
+rabbitmqctl add_vhost /
+```
+
+you will then need to re-add the users and permissions on the new vhost
+
+```
+rabbitmqctl set_permissions -p greenweb --vhost /   greenweb [ADD_YOUR_PERMISSION_SETS_HERE]
+```
+So if you wannted to grant one user, `so_much_access`, access to all the queues, it might look like this:
+
+```
+rabbitmqctl set_permissions -p greenweb --vhost /   so_much_access ".*" ".*" ".*"
+```
 
 More in rabbit's docs:
 
 https://www.rabbitmq.com/lazy-queues.html
 https://www.rabbitmq.com/memory-use.html
+https://www.rabbitmq.com/vhosts.html
+https://www.rabbitmq.com/access-control.html
 
 ### The issue looks like MySQL
 
