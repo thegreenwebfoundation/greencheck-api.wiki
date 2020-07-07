@@ -79,6 +79,24 @@ vim /etc/supervisor/conf.d/APPNAME.conf
 
 Using this, you can allocate different amounts of resources, or make required changes for logging, or update the invocations to run a process, and so on.
 
+## Seeing the logs
+
+You can also see where logs are, by looking in the config files to see where the workers log to:
+
+STDOUT for workers is:
+
+```
+/var/log/worker_enqueue.log
+```
+
+Seeing errors
+
+STDERR from managed process is sent to a log file like os, based on the name of the process. Here's an example
+
+```
+/var/log/supervisor/0-stderr---supervisor-4eWBfY.log
+```
+
 - 
 
 
