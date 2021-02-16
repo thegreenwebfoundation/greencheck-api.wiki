@@ -260,3 +260,40 @@ https://my.eurodns.com/login/sharedAccess/
 ### Getting into cloudflare
 
 (to be added here)
+
+
+Can we see the cached file in Redis?
+
+```
+127.0.0.1:6379> get domains:rainbow-web.com
+"{\"green\":true,\"url\":\"rainbow-web.com\",\"data\":true,\"hostedby\":\"Rainbow Web\",\"hostedbyid\":907,\"hostedbywebsite\":\"www.rainbow-web.com\",\"partner\":null}"
+127.0.0.1:6379> get domains:www.rainbow-web.com
+"{\"green\":true,\"url\":\"www.rainbow-web.com\",\"data\":true,\"hostedby\":\"Rainbow Web\",\"hostedbyid\":907,\"hostedbywebsite\":\"www.rainbow-web.com\",\"partner\":null}"
+```
+
+
+### Try punching a hole through the cache
+
+The trick is to use `?nocache=true`:
+
+Gets cached:
+https://api.thegreenwebfoundation.org/greencheck/www.rainbow-web.com
+
+Punches through:
+https://api.thegreenwebfoundation.org/greencheck/www.rainbow-web.com?nocache=true
+
+Once you've determined the issue is caching, cd to `/tmp/nginx_cache/` then call:
+
+```
+rg -uuu DOMAIN.NAME --count | cut  --delimiter=':' --field=1 | xargs rm
+```
+
+ripgrip `ru`, in super unrestricted mode, for the term `rainbow`, but only show the number of matches.
+
+then pipe the output into cut, and use `:` as the delimiter for splitting it, and return only the first column after splitting using that delimiter.
+
+Finally pipe the resuts into `rm`, so we delete that particular path.
+
+
+more
+https://serverfault.com/questions/493411/how-to-delete-single-nginx-cache-file
