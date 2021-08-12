@@ -179,6 +179,15 @@ So if you wannted to grant one user, `so_much_access`, access to all the queues,
 rabbitmqctl set_permissions -p greenweb --vhost /   so_much_access ".*" ".*" ".*"
 ```
 
+### the H-bomb super duper nuclear option
+
+We've had one case where Rabbit wouldn't restart _at all_. We had ended up with a 41gb backlog of messages to process, and it ran out of memory when rebuilding the index.
+
+In cases like this, because we can afford to lose a day of RabbitMQ's data normally, we have the option of clearing rabbit entirely and starting over.
+
+https://www.oreilly.com/library/view/rabbitmq-cookbook/9781849516501/ch12s06.html
+
+
 More in rabbit's docs:
 
 https://www.rabbitmq.com/lazy-queues.html
